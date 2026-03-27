@@ -6,34 +6,21 @@ export async function POST(request) {
     // TODO #1: Get the messages from the request body
     // Hint: const { messages } = await request.json();
 
-    // TODO #2: Create the Lava forward token by encoding your API credentials, connectionID, and productID as base64
-    // Hint: Next.js allows you to access environment variables using process.env.VARIABLE_NAME
-    /* Hint - The Lava Forward Token is structured as:
-    const lavaForwardToken = {
-      secret_key: api_key,
-      connection_secret: secret,
-      product_secret: secret
-    };
-    Hint: to encode a JSON object as base64, you can use Buffer.from(JSON.stringify(object)).toString('base64');
-    */
-
-    const encodedForwardToken = ""; // TODO: Replace with your encoded forward token
-
-    // TODO #3: Configure the Lava API URL
-    // Hint: You can construct this as lavaApiUrl = lavaForwardURL + chatApiUrl
-    // Hint: You should have configured lavaForwardURL in the environment variables
-    // Hint: You should have configured the chatApiUrl in the environment variables
+    // TODO #2: Configure the Lava API URL
+    // Hint: lavaApiUrl = 'https://api.lava.so/v1/forward?u=' + encodeURIComponent(chatApiUrl)
+    // Hint: You can optionally configure the chatApiUrl in the environment variables
 
     const lavaApiUrl = ""; // TODO: Replace with your Lava API URL
 
-    // TODO #4: Call the Lava API
+    // TODO #3: Call the Lava API
     // Hint: Do this by sending a POST request
+    // Hint: Authenticate with your Lava secret key as a Bearer token
     /* Hint: Example post request for a chat completion:
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${encodedToken}`
+        'Authorization': `Bearer ${process.env.LAVA_SECRET_KEY}`
       },
       body: JSON.stringify({
         model: 'model_name',
@@ -46,7 +33,7 @@ export async function POST(request) {
 
     const response = ""; // TODO: Replace with your fetch request
 
-    // TODO #5: Parse and return the response
+    // TODO #4: Parse and return the response
     // Hint: Extract the AI message from the response
     /* Example:
     const data = await response.json();

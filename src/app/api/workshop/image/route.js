@@ -13,19 +13,13 @@ export async function POST(request) {
       );
     }
 
-    // TODO #2: Create the Lava forward token 
-    // Hint: This will be exactly the same as the one you created for the chat API
-        
-    const encodedForwardToken = ""; // TODO: Replace with your encoded forward token
-
-    // TODO #3: Configure the Lava forward API URL for image analysis
-    // Hint: You can construct this as lavaApiUrl = lavaFowardUrl + imageApiUrl
-    // Hint: You should have configured lavaFowardUrl in the environment variables
-    // Hint: You should have configured the imageApiUrl in the environment variables (points to Gemini)
+    // TODO #2: Configure the Lava forward API URL for image analysis
+    // Hint: lavaApiUrl = 'https://api.lava.so/v1/forward?u=' + encodeURIComponent(imageApiUrl)
+    // Hint: You can optionally configure the imageApiUrl in the environment variables (points to Gemini)
 
     const lavaApiUrl = ""; // TODO: Replace with your Lava API URL
-    
-    // TODO #4: Fetch the image and convert it to base64
+
+    // TODO #3: Fetch the image and convert it to base64
     // Hint: Gemini requires images to be sent as base64-encoded data
     // Hint: Wrap this in a try-catch to handle image fetching errors
 
@@ -37,7 +31,7 @@ export async function POST(request) {
       const imageResponse = await fetch(imageUrl);
       const imageBuffer = await imageResponse.arrayBuffer();
       base64Image = Buffer.from(imageBuffer).toString('base64');
-    
+
       // Get the MIME type from response headers
       mimeType = imageResponse.headers.get('content-type') || 'image/jpeg';
     } catch (error) {
@@ -49,14 +43,15 @@ export async function POST(request) {
     }
     */
 
-    // TODO #5: Call the Lava API with Gemini's content format
+    // TODO #4: Call the Lava API with Gemini's content format
     // Hint: Send a POST request with the base64 image and instructions
+    // Hint: Authenticate with your Lava secret key as a Bearer token
     /* Hint: Gemini's format uses 'contents' with 'parts':
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${encodedToken}`
+        'Authorization': `Bearer ${process.env.LAVA_SECRET_KEY}`
       },
       body: JSON.stringify({
         contents: [
@@ -80,7 +75,7 @@ export async function POST(request) {
 
     const response = ""; // TODO: Replace with your fetch request
 
-    // TODO #6: Parse and return the analysis
+    // TODO #5: Parse and return the analysis
     // Hint: Extract the analysis from Gemini's response structure
     /* Hint: You can access Gemini's response structure like this:
     const data = await response.json();

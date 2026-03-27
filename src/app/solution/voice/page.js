@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import Link from 'next/link';
 
 export default function SolutionVoice() {
-  const [text, setText] = useState('I\'m so excited for my weekend ahead at Cal Hacks!');
+  const [text, setText] = useState('The quick brown fox jumps over the lazy dog');
   const [audioUrl, setAudioUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');

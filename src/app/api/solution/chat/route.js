@@ -4,12 +4,12 @@
 export async function POST(request) {
   try {
 
-    // Send an error response if the Lava API key is not configured.
-    // A Lava API key is required to use the Lava API and pay for API usage.
-    // See https://www.lavapayments.com/dashboard/build/keys for your API key.
-    if (!process.env.LAVA_API_KEY) {
+    // Send an error response if the Lava secret key is not configured.
+    // A Lava secret key is required to use the Lava API and pay for API usage.
+    // See https://www.lava.so/dashboard/developers/secrets for your key.
+    if (!process.env.LAVA_SECRET_KEY) {
       return Response.json(
-        { error: 'LAVA_API_KEY is not configured. Please add it to your .env file.' },
+        { error: 'LAVA_SECRET_KEY is not configured. Please add it to your .env file.' },
         { status: 500 }
       );
     }
@@ -18,31 +18,19 @@ export async function POST(request) {
     const { messages } = await request.json();
     console.log('messages:', messages);
 
-    // TODO #2 SOLUTION: Create the Lava forward token
-    // This token is used to authenticate the request and provide usage tracking capabilities.
-    const lavaForwardToken = {
-      secret_key: process.env.LAVA_API_KEY,
-      connection_secret: process.env.LAVA_SELF_CONNECTION_SECRET,
-      product_secret: process.env.LAVA_SELF_PRODUCT_SECRET
-    };
-
-    // Encode the forward token using base64
-    // Base64 is a standard encoding format that is easy to decode and use in URLs.
-    const encodedForwardToken = Buffer.from(JSON.stringify(lavaForwardToken)).toString('base64');
-
-    // TODO #3 SOLUTION: Configure the Lava API URL
+    // TODO #2 SOLUTION: Configure the Lava API URL
     // Default to Groq if user has not yet configured their env variables.
-    const lavaForwardUrl = process.env.LAVA_FORWARD_URL || 'https://api.lavapayments.com/v1/forward?u=';
     const chatEndpoint = process.env.AI_CHAT_URL || 'https://api.groq.com/openai/v1/chat/completions';
-    const lavaApiUrl = lavaForwardUrl + chatEndpoint;
+    const lavaApiUrl = 'https://api.lava.so/v1/forward?u=' + encodeURIComponent(chatEndpoint);
     const model = 'llama-3.1-8b-instant';
 
-    // TODO #4 SOLUTION: Call the Lava API
+    // TODO #3 SOLUTION: Call the Lava API
+    // Authentication uses your Lava secret key as a Bearer token.
     const response = await fetch(lavaApiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${encodedForwardToken}`
+        'Authorization': `Bearer ${process.env.LAVA_SECRET_KEY}`
       },
       body: JSON.stringify({
         model,
@@ -60,7 +48,7 @@ export async function POST(request) {
       );
     }
 
-    // TODO #5 SOLUTION: Parse and return the response
+    // TODO #4 SOLUTION: Parse and return the response
     const data = await response.json();
 
     // Extract the AI's message and return it to the frontend

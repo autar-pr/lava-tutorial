@@ -12,7 +12,7 @@ Learn how to integrate multiple AI providers (Groq, Google Gemini, OpenAI) throu
 
 - [Node.js](https://nodejs.org/) v18+ and npm
 - Basic JavaScript/React knowledge
-- Lava API key from [Lava Dashboard](https://www.lavapayments.com/dashboard/build/keys)
+- Lava secret key from [Lava Dashboard](https://www.lava.so/dashboard/developers/secrets)
 - Funds in your Lava account (make sure to claim your $10 of credits!)
 
 ## Quick Start
@@ -25,7 +25,7 @@ npm install
 
 # 2. Configure environment
 cp .env.example .env
-# Edit .env and add your LAVA_API_KEY, secrets, and API URLs
+# Edit .env and add your LAVA_SECRET_KEY and API URLs
 
 # 3. Run the app
 npm run dev
@@ -91,18 +91,11 @@ Lava Build is a **API gateway** for 20+ AI providers:
 
 ```javascript
 // Single API endpoint pattern
-const lavaForwardUrl = `${LAVA_FORWARD_URL}${AI_PROVIDER_API_URL}`;
+const lavaApiUrl = 'https://api.lava.so/v1/forward?u=' + encodeURIComponent(AI_PROVIDER_URL);
 
-// Authenticated with forward token
-const lavaForwardToken = {
-  secret_key: LAVA_API_KEY,
-  connection_secret: CONNECTION_SECRET,
-  product_secret: PRODUCT_SECRET
-};
-const encodedToken = Buffer.from(JSON.stringify(lavaForwardToken)).toString('base64');
-
-fetch(lavaForwardUrl, {
-  headers: { 'Authorization': `Bearer ${encodedToken}` },
+// Authenticated with your Lava secret key
+fetch(lavaApiUrl, {
+  headers: { 'Authorization': `Bearer ${process.env.LAVA_SECRET_KEY}` },
   // ... provider-specific body
 });
 ```
@@ -116,8 +109,8 @@ fetch(lavaForwardUrl, {
 ## Resources
 
 **Lava Build:**
-- [Lava Documentation](https://www.lavapayments.com/docs)
-- [Lava API Reference](https://www.lavapayments.com/docs/api-reference/introduction)
+- [Lava Documentation](https://www.lava.so/docs)
+- [Lava API Reference](https://www.lava.so/docs/api-reference/introduction)
 
 **AI Providers:**
 - [Groq Chat Completions](https://console.groq.com/docs/text-chat) - Llama models

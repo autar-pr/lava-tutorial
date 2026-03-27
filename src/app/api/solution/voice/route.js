@@ -3,12 +3,12 @@
 
 export async function POST(request) {
   try {
-    // Send an error response if the Lava API key is not configured.
-    // A Lava API key is required to use the Lava API and pay for API usage.
-    // See https://www.lavapayments.com/dashboard/build/keys for your API key.
-    if (!process.env.LAVA_API_KEY) {
+    // Send an error response if the Lava secret key is not configured.
+    // A Lava secret key is required to use the Lava API and pay for API usage.
+    // See https://www.lava.so/dashboard/developers/secrets for your key.
+    if (!process.env.LAVA_SECRET_KEY) {
       return Response.json(
-        { error: 'LAVA_API_KEY is not configured. Please add it to your .env file.' },
+        { error: 'LAVA_SECRET_KEY is not configured. Please add it to your .env file.' },
         { status: 500 }
       );
     }
@@ -23,30 +23,18 @@ export async function POST(request) {
       );
     }
 
-    // TODO #2 SOLUTION: Create the Lava forward token
-    // This token is used to authenticate the request and provide usage tracking capabilities.
-    const lavaForwardToken = {
-      secret_key: process.env.LAVA_API_KEY,
-      connection_secret: process.env.LAVA_SELF_CONNECTION_SECRET,
-      product_secret: process.env.LAVA_SELF_PRODUCT_SECRET
-    };
-
-    // Encode the forward token using base64
-    // Base64 is a standard encoding format that is easy to decode and use in URLs.
-    const encodedForwardToken = Buffer.from(JSON.stringify(lavaForwardToken)).toString('base64');
-
-    // TODO #3 SOLUTION: Configure the Lava API URL for text-to-speech
+    // TODO #2 SOLUTION: Configure the Lava API URL for text-to-speech
     // Default to OpenAI TTS if user has not yet configured their env variables.
-    const lavaForwardUrl = process.env.LAVA_FORWARD_URL || 'https://api.lavapayments.com/v1/forward?u=';
     const ttsApiUrl = process.env.AI_VOICE_URL || 'https://api.openai.com/v1/audio/speech';
-    const lavaApiUrl = lavaForwardUrl + ttsApiUrl;
+    const lavaApiUrl = 'https://api.lava.so/v1/forward?u=' + encodeURIComponent(ttsApiUrl);
 
-    // TODO #4 SOLUTION: Call the Lava API with OpenAI TTS format
+    // TODO #3 SOLUTION: Call the Lava API with OpenAI TTS format
+    // Authentication uses your Lava secret key as a Bearer token.
     const response = await fetch(lavaApiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${encodedForwardToken}`
+        'Authorization': `Bearer ${process.env.LAVA_SECRET_KEY}`
       },
       body: JSON.stringify({
         model: 'tts-1',
@@ -65,7 +53,7 @@ export async function POST(request) {
       );
     }
 
-    // TODO #5 SOLUTION: Handle the audio response
+    // TODO #4 SOLUTION: Handle the audio response
     // Get the audio data as an array buffer
     const audioBuffer = await response.arrayBuffer();
 

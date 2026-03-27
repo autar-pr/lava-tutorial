@@ -13,7 +13,7 @@ export default function Home() {
             <span className="bg-gradient-to-r from-orange-100 to-red-100 bg-clip-text text-transparent">
               Multimodal AI + 
             </span>
-            <Link href="https://lavapayments.com" target="_blank" rel="noopener noreferrer">
+            <Link href="https://lava.so" target="_blank" rel="noopener noreferrer">
               <Image
                 src="/Lava Logo Dark Large.png"
                 alt="Lava"
@@ -45,7 +45,7 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href="https://www.lavapayments.com/sign-up"
+              href="https://www.lava.so/sign-up"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 relative overflow-hidden bg-gradient-to-r from-[#ff5a1f] to-orange-500 text-white px-4 py-3 rounded-lg text-sm font-semibold hover:from-orange-500 hover:to-[#ff5a1f] transition-all duration-300 group"
@@ -54,7 +54,7 @@ export default function Home() {
               <span className="relative z-10">Sign Up for Lava →</span>
             </a>
              <a
-               href="https://www.lavapayments.com/dashboard/build/secrets"
+               href="https://www.lava.so/dashboard/developers/secrets"
                target="_blank"
                rel="noopener noreferrer"
                className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-3 rounded-lg text-sm font-semibold hover:bg-white/20 transition-colors border border-white/20"
@@ -180,7 +180,7 @@ export default function Home() {
                 <ul className="space-y-2 pl-15">
                   <li>
                     <a
-                      href="https://www.lavapayments.com/docs"
+                      href="https://www.lava.so/docs"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-300 hover:text-orange-400 transition-colors duration-200 text-sm"
@@ -190,7 +190,7 @@ export default function Home() {
                   </li>
                   <li>
                     <a
-                      href="https://www.lavapayments.com/docs/api-reference/introduction"
+                      href="https://www.lava.so/docs/api-reference/introduction"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-300 hover:text-orange-400 transition-colors duration-200 text-sm"
@@ -273,22 +273,22 @@ export default function Home() {
               <h3 className="text-white font-semibold mb-4">Products</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://www.lavapayments.com/products" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/products" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Products
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.lavapayments.com/docs" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/docs" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Documentation
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.lavapayments.com/pricing" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/pricing" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Pricing
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.lavapayments.com/api" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/api" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     API
                   </a>
                 </li>
@@ -300,12 +300,12 @@ export default function Home() {
               <h3 className="text-white font-semibold mb-4">Company</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://www.lavapayments.com/about" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/about" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     About
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.lavapayments.com/contact" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/contact" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Contact
                   </a>
                 </li>
@@ -322,17 +322,17 @@ export default function Home() {
               <h3 className="text-white font-semibold mb-4">Legal</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://www.lavapayments.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/privacy" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Privacy
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.lavapayments.com/cookies" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/cookies" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Cookies
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.lavapayments.com/terms" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
+                  <a href="https://www.lava.so/terms" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
                     Terms
                   </a>
                 </li>

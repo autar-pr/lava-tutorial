@@ -13,26 +13,21 @@ export async function POST(request) {
       );
     }
 
-    // TODO #2: Create the Lava forward token
-    // Hint: This will be exactly the same as the one you created for the chat and image APIs
-
-    const encodedForwardToken = ""; // TODO: Replace with your encoded forward token
-
-    // TODO #3: Configure the Lava forward API URL for text-to-speech
-    // Hint: You can construct this as lavaApiUrl = lavaForwardURL + voiceApiUrl
-    // Hint: You should have configured lavaForwardURL in the environment variables
-    // Hint: You should have configured the voiceApiUrl in the environment variables (points to OpenAI TTS)
+    // TODO #2: Configure the Lava forward API URL for text-to-speech
+    // Hint: lavaApiUrl = 'https://api.lava.so/v1/forward?u=' + encodeURIComponent(voiceApiUrl)
+    // Hint: You can optionally configure the voiceApiUrl in the environment variables (points to OpenAI TTS)
 
     const lavaApiUrl = ""; // TODO: Replace with your Lava API URL
 
-    // TODO #4: Call the Lava API with OpenAI TTS format
+    // TODO #3: Call the Lava API with OpenAI TTS format
     // Hint: OpenAI TTS requires model, voice, and input parameters
+    // Hint: Authenticate with your Lava secret key as a Bearer token
     /* Hint - OpenAI TTS API call structure:
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${encodedToken}`
+        'Authorization': `Bearer ${process.env.LAVA_SECRET_KEY}`
       },
       body: JSON.stringify({
         model: 'model name', // Hint: A supported model is 'tts-1'
@@ -45,7 +40,7 @@ export async function POST(request) {
 
     const response = ""; // TODO: Replace with your fetch request
 
-    // TODO #5: Handle the audio response
+    // TODO #4: Handle the audio response
     // Hint: OpenAI TTS returns audio data that needs to be converted to base64 for the browser
     /* Hint - Converting audio response to base64:
     const audioBuffer = await response.arrayBuffer();
