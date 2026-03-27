@@ -213,7 +213,7 @@ export default function Home() {
                 <ul className="space-y-2 pl-15">
                   <li>
                     <a
-                      href="https://discord.gg/ew3abadB"
+                      href="https://discord.gg/7bkJnVsD7Y"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-300 hover:text-orange-400 transition-colors duration-200 text-sm"
